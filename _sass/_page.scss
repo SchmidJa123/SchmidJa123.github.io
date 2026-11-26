@@ -198,6 +198,12 @@
     font-size: $type-size-6;
   }
 
+  /* Successive items sit closer to each other than the first does to the chip
+     row above it, so they read as one list. */
+  .hero__news + .hero__news {
+    margin-top: 0.55rem;
+  }
+
   /* Centred in its cell both ways, so a description running to several lines
      keeps the field level with the middle of the block rather than its first
      line. */
