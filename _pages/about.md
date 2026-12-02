@@ -27,14 +27,20 @@ redirect_from:
 <a class="chip" href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>{{ site.author.email }}</a>
 <a class="chip" href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
 </div>
+{% comment %} Each entry shows through the last day of its event and is gone from the page on the next build after that. The cutoff is the event's last day as yyyymmdd, compared against the build date in the same form. {% endcomment %}
+{% assign today = site.time | date: '%Y%m%d' | plus: 0 %}
+{% if today <= 20261128 %}
 <div class="hero__news">
 <div class="hero__news-state">{% include status.html state="active" label="Upcoming" %}</div>
 <div class="hero__news-body">I will participate at the <a href="https://www.i4replication.org/games" target="_blank" rel="noopener noreferrer">Marburg Replication Games</a> &amp; <a href="https://www.uni-marburg.de/en/fb02/research/institutes/macie/news_events/news/workshop-political-economy-replication-on-saturday-november-28-2026" target="_blank" rel="noopener noreferrer">Political Economy Replication Workshop</a> on November 27&ndash;28, 2026.</div>
 </div>
+{% endif %}
+{% if today <= 20261207 %}
 <div class="hero__news">
 <div class="hero__news-state">{% include status.html state="active" label="Upcoming" %}</div>
 <div class="hero__news-body">I will participate at the <a href="https://www.kielinstitut.de/events/seminars-presentations-workshops/how-to-defend-europe-military-economic-and-political-defense/" target="_blank" rel="noopener noreferrer">How to Defend Europe? Military, Economic, and Political Defense</a> workshop in Berlin on December 7, 2026.</div>
 </div>
+{% endif %}
 </div>
 </section>
 
