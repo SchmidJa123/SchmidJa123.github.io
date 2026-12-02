@@ -1,0 +1,27 @@
+# Rebuilds the published site on a schedule, so the date-gated Upcoming entries
+# in _pages/about.md drop out once their event has passed. Those conditions
+# compare against site.time, which is fixed at build time, so without a rebuild
+# an expired entry stays on the page until the next push.
+#
+# The site is built by GitHub Pages itself from master (build_type "legacy"),
+# not by a workflow, so this asks Pages for a build rather than deploying one.
+
+name: Scheduled rebuild
+
+on:
+  schedule:
+    # Daily at 04:23 UTC. Off the hour, where scheduled runs queue up.
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  pages: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a Pages build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
